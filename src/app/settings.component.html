@@ -1,0 +1,37 @@
+<section class="page-section mx-auto" style="max-width: 960px;">
+  <div class="section-header">
+    <h1>Ustawienia</h1>
+    <p class="text-muted">Zmień cele, aby dopasować plan do swojego dnia, lub wyczyść historię i rozpocznij od nowa.</p>
+  </div>
+
+  <form (ngSubmit)="saveGoals()">
+    <div class="row gx-4 gy-4">
+      <div class="col-md-6">
+        <label class="form-label">Cel wody (litry)</label>
+        <input type="number" class="form-control" min="0" step="0.1" [(ngModel)]="goals.water" name="water" required />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Cel kalorii</label>
+        <input type="number" class="form-control" min="0" [(ngModel)]="goals.calories" name="calories" required />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Cel białka (g)</label>
+        <input type="number" class="form-control" min="0" [(ngModel)]="goals.protein" name="protein" required />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Cel tłuszczu (g)</label>
+        <input type="number" class="form-control" min="0" [(ngModel)]="goals.fat" name="fat" required />
+      </div>
+      <div class="col-md-6">
+        <label class="form-label">Cel węglowodanów (g)</label>
+        <input type="number" class="form-control" min="0" [(ngModel)]="goals.carbs" name="carbs" required />
+      </div>
+    </div>
+
+    <div class="mt-5 d-flex flex-wrap gap-3">
+      <button type="submit" class="btn btn-primary btn-lg px-5">Zapisz zmiany</button>
+      <button type="button" class="btn btn-outline-danger" (click)="resetData()">Usuń dane</button>
+      <a class="btn btn-outline-primary" routerLink="/calendar">Powrót do kalendarza</a>
+    </div>
+  </form>
+</section>

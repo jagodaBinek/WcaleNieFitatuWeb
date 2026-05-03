@@ -1,0 +1,45 @@
+<div class="calendar-toolbar mb-4">
+  <div>
+    <h2 class="mb-1">Kalendarz</h2>
+    <p class="text-muted mb-0">Minimalny miesięczny widok do zarządzania spożyciem wody i makroskładników.</p>
+  </div>
+  <div class="toolbar-actions btn-group">
+    <a class="btn btn-outline-light" routerLink="/settings">Ustawienia</a>
+  </div>
+</div>
+
+<mat-card class="calendar-card shadow-sm">
+  <div class="calendar-header">
+    <div>
+      <span class="month-label">{{ month | titlecase }} {{ year }}</span>
+      <div class="subtitle">Wybierz dzień, aby dodać wodę i posiłki.</div>
+    </div>
+  </div>
+
+  <div class="weekday-row">
+    <div *ngFor="let weekday of weekdays">{{ weekday }}</div>
+  </div>
+
+  <div class="week-row" *ngFor="let week of weeks">
+    <button
+      mat-button
+      class="day-cell"
+      [class.empty]="!day.date"
+      [class.today]="day.isToday"
+      [class.filled]="day.hasData"
+      [disabled]="!day.date"
+      *ngFor="let day of week"
+      (click)="openDay(day.iso!)"
+    >
+      <div class="day-number">{{ day.label }}</div>
+      <div *ngIf="day.date" class="day-summary">
+        <span class="badge align-self-start" [ngClass]="day.hasData ? 'bg-info text-dark' : 'bg-transparent text-muted'">
+          {{ day.hasData ? day.totals.calories + ' kcal' : 'brak danych' }}
+        </span>
+        <div *ngIf="day.hasData" class="mt-2 small text-secondary">
+          W: {{ day.totals.water | number:'1.1-1' }} l
+        </div>
+      </div>
+    </button>
+  </div>
+</mat-card>

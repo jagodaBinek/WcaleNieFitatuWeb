@@ -1,0 +1,47 @@
+.page-section {
+  padding: 2rem;
+}
+
+.section-header {
+  margin-bottom: 1.5rem;
+}
+
+.section-header h2 {
+  font-size: 1.9rem;
+  font-weight: 700;
+}
+
+.card {
+  border-radius: 1.5rem;
+}
+
+.list-group-item {
+  border: none;
+  padding: 1rem 0;
+}
+
+.list-group-item + .list-group-item {
+  border-top: 1px solid rgba(45, 96, 255, 0.08);
+}
+
+.list-group-item h6 {
+  color: #102146;
+}
+
+.text-muted {
+  color: #556d96 !important;
+}
+
+.summary-card {
+  background: #f5f8ff;
+}
+
+.metric-label {
+  color: #4c6c9f;
+  font-weight: 700;
+}
+
+.metric-value {
+  font-size: 1rem;
+  color: #112046;
+}

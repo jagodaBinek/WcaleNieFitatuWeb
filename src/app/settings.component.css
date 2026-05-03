@@ -1,0 +1,18 @@
+.page-section {
+  padding: 2rem;
+}
+
+.section-header h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.section-header p {
+  color: #5b749b;
+  margin-bottom: 2rem;
+}
+
+button {
+  min-width: 160px;
+}

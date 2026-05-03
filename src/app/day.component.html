@@ -1,0 +1,154 @@
+<section class="page-section">
+  <div class="section-header d-flex flex-column flex-md-row justify-content-between align-items-start gap-3">
+    <div>
+      <h2>Dzień: {{ date }}</h2>
+      <p class="text-muted mb-0">Dodaj wypitą wodę oraz posiłki, a aplikacja pokaże Ci postęp wobec celu.</p>
+    </div>
+    <div class="d-flex flex-wrap gap-2">
+      <a class="btn btn-outline-primary" routerLink="/calendar">Powrót do kalendarza</a>
+      <a class="btn btn-outline-primary" routerLink="/settings">Ustawienia</a>
+    </div>
+  </div>
+
+  <div class="row gy-4">
+    <div class="col-lg-4">
+      <div class="card summary-card">
+        <div class="card-body">
+          <h5 class="card-title mb-3">Cele dzienne</h5>
+          <div class="metric-item">
+            <div class="metric-label">Woda</div>
+            <div class="metric-value">{{ goals?.water }} l</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-label">Kalorie</div>
+            <div class="metric-value">{{ goals?.calories }}</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-label">Białko</div>
+            <div class="metric-value">{{ goals?.protein }} g</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-label">Tłuszcz</div>
+            <div class="metric-value">{{ goals?.fat }} g</div>
+          </div>
+          <div class="metric-item">
+            <div class="metric-label">Węglowodany</div>
+            <div class="metric-value">{{ goals?.carbs }} g</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-4">
+        <div class="card-body">
+          <h5 class="card-title mb-3">Podsumowanie</h5>
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <span>Woda</span>
+              <span class="text-end">
+                {{ totals.water | number:'1.1-1' }} l
+                <small class="text-muted d-block">{{ remaining.water >= 0 ? remaining.water + ' l do celu' : 'Przekroczono o ' + (-remaining.water) + ' l' }}</small>
+              </span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <span>Kalorie</span>
+              <span class="text-end">
+                {{ totals.calories }}
+                <small class="text-muted d-block">{{ remaining.calories >= 0 ? remaining.calories + ' pozostało' : 'Przekroczono o ' + (-remaining.calories) }}</small>
+              </span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <span>Białko</span>
+              <span class="text-end">
+                {{ totals.protein }} g
+                <small class="text-muted d-block">{{ remaining.protein >= 0 ? remaining.protein + ' g pozostało' : 'Przekroczono o ' + (-remaining.protein) + ' g' }}</small>
+              </span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <span>Tłuszcz</span>
+              <span class="text-end">
+                {{ totals.fat }} g
+                <small class="text-muted d-block">{{ remaining.fat >= 0 ? remaining.fat + ' g pozostało' : 'Przekroczono o ' + (-remaining.fat) + ' g' }}</small>
+              </span>
+            </li>
+            <li class="list-group-item d-flex justify-content-between align-items-center">
+              <span>Węglowodany</span>
+              <span class="text-end">
+                {{ totals.carbs }} g
+                <small class="text-muted d-block">{{ remaining.carbs >= 0 ? remaining.carbs + ' g pozostało' : 'Przekroczono o ' + (-remaining.carbs) + ' g' }}</small>
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-lg-8">
+      <div class="card">
+        <div class="card-body">
+          <h5 class="card-title mb-3">Woda</h5>
+          <div class="d-flex gap-3 align-items-end flex-wrap">
+            <div class="flex-grow-1">
+              <label class="form-label">Dodaj ilość w litrach</label>
+              <input type="number" class="form-control" [(ngModel)]="waterAdd" min="0.05" step="0.05" />
+            </div>
+            <button class="btn btn-primary mt-3" (click)="addWater()">Dodaj wodę</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card mt-4">
+        <div class="card-body">
+          <h5 class="card-title mb-3">Dodaj posiłek</h5>
+          <form (ngSubmit)="addMeal()">
+            <div class="row gx-4 gy-3">
+              <div class="col-12">
+                <label class="form-label">Nazwa posiłku</label>
+                <input type="text" class="form-control" [(ngModel)]="mealName" name="mealName" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Kalorie</label>
+                <input type="number" class="form-control" [(ngModel)]="mealCalories" name="mealCalories" min="0" required />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Białko (g)</label>
+                <input type="number" class="form-control" [(ngModel)]="mealProtein" name="mealProtein" min="0" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Tłuszcz (g)</label>
+                <input type="number" class="form-control" [(ngModel)]="mealFat" name="mealFat" min="0" />
+              </div>
+              <div class="col-md-6">
+                <label class="form-label">Węglowodany (g)</label>
+                <input type="number" class="form-control" [(ngModel)]="mealCarbs" name="mealCarbs" min="0" />
+              </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-lg mt-4 px-5">Dodaj posiłek</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="card mt-4">
+        <div class="card-body">
+          <h5 class="card-title mb-3">Lista posiłków</h5>
+          <div *ngIf="day.meals.length > 0; else noMeals">
+            <div class="list-group">
+              <div class="list-group-item py-3" *ngFor="let meal of day.meals; let i = index">
+                <div class="d-flex justify-content-between align-items-start gap-3">
+                  <div>
+                    <h6 class="mb-1">{{ meal.name }}</h6>
+                    <small class="text-muted">Kalorie: {{ meal.calories }}, Białko: {{ meal.protein }} g, Tłuszcz: {{ meal.fat }} g, Węglowodany: {{ meal.carbs }} g</small>
+                  </div>
+                  <button class="btn btn-sm btn-outline-danger" (click)="removeMeal(i)">Usuń</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <ng-template #noMeals>
+            <p class="text-muted mb-0">Brak dodanych posiłków na ten dzień.</p>
+          </ng-template>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

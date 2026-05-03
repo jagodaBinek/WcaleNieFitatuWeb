@@ -1,0 +1,126 @@
+:host {
+  display: block;
+}
+
+.calendar-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+}
+
+.toolbar-actions .btn {
+  min-width: 140px;
+}
+
+.calendar-card {
+  padding: 1.5rem;
+  border-radius: 1.5rem;
+  background: #ffffff;
+  border: 1px solid rgba(45, 96, 255, 0.1);
+  box-shadow: 0 24px 60px rgba(23, 35, 62, 0.08);
+}
+
+.calendar-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 1.4rem;
+  gap: 1rem;
+}
+
+.month-label {
+  display: block;
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #102146;
+}
+
+.subtitle {
+  color: #556d96;
+  font-size: 0.98rem;
+}
+
+.weekday-row,
+.week-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.85rem;
+}
+
+.weekday-row {
+  margin-bottom: 0.75rem;
+}
+
+.weekday-row div,
+.day-number {
+  text-align: center;
+  font-weight: 700;
+  color: #3863ad;
+}
+
+.weekday-row div {
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+}
+
+.day-cell {
+  min-height: 110px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  padding: 1.1rem;
+  border-radius: 1.3rem;
+  border: 1px solid transparent;
+  text-align: left;
+  background: #f7faff;
+  color: #13214f;
+}
+
+.day-cell.empty {
+  background: transparent;
+  border: none;
+  color: transparent;
+  pointer-events: none;
+  box-shadow: none;
+}
+
+.day-cell.today {
+  border-color: #2f63ff;
+  background: linear-gradient(180deg, #eef2ff 0%, #f7fbff 100%);
+}
+
+.day-cell.filled {
+  background: #e8f0ff;
+}
+
+.day-number {
+  font-size: 1rem;
+}
+
+.day-summary {
+  margin-top: 0.45rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.day-summary .badge {
+  font-size: 0.72rem;
+  border-radius: 0.85rem;
+  padding: 0.35rem 0.55rem;
+}
+
+@media (max-width: 900px) {
+  .calendar-card {
+    padding: 1rem;
+  }
+
+  .day-cell {
+    min-height: 95px;
+  }
+}
